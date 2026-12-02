@@ -160,6 +160,11 @@ hl.bind("SUPER + space", hl.dsp.exec_cmd("dms ipc call spotlight-bar toggle"), {
 hl.unbind("ALT + space")
 hl.bind("ALT + space", hl.dsp.exec_cmd("dms ipc call spotlight toggle"), { description = "Launcher" })
 
+-- DMS keybind editor can drop the fullscreen_state action when saving user binds.
+-- Keep the toggle after DMS modules so Super+F can also leave fake fullscreen.
+hl.unbind("SUPER + F")
+hl.bind("SUPER + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }), { description = "Fake fullscreen" })
+
 -- --- Plages de bureaux séparées par écran (après les modules DMS = priorité max) ---
 -- Extérieur = 1-9 (Super+1..9), laptop = 11-19 (Super+Ctrl+1..9). Chaque série est rattachée
 -- à son écran par une workspace rule, donc un numéro ne peut pas atterrir sur l'autre écran.
