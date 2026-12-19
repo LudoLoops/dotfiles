@@ -14,22 +14,18 @@
       "args": [],
       "projects": [
         {
-          "paths": [
-            "/home/loops"
-          ]
+          "paths": ["/home/loops"],
+        },
+        {
+          "paths": ["/home/loops/1Dev-nvme"],
         },
         {
           "paths": [
-            "/home/loops/1Dev-nvme"
-          ]
+            "/home/loops/1Dev-nvme/projects/elypeachie-hub/elypeachie/./",
+          ],
         },
-        {
-          "paths": [
-            "/home/loops/1Dev-nvme/projects/elypeachie-hub/elypeachie/./"
-          ]
-        }
-      ]
-    }
+      ],
+    },
   ],
   "cursor_shape": "bar",
   "buffer_font_family": "CaskaydiaCove Nerd Font",
@@ -58,14 +54,14 @@
         "provider": "openai-subscribed",
         "model": "gpt-5.6-terra",
         "enable_thinking": true,
-        "effort": "medium"
+        "effort": "medium",
       },
       {
         "provider": "openai-subscribed",
         "model": "gpt-5.4-mini",
         "enable_thinking": true,
-        "effort": "medium"
-      }
+        "effort": "medium",
+      },
     ],
     "tool_permissions": {
       "default": "allow",
@@ -85,8 +81,7 @@
     },
   },
   "language_models": {
-    "openai_compatible": {
-      },
+    "openai_compatible": {},
     "open_router": {
       "api_url": "https://openrouter.ai/api/v1",
       "available_models": [
@@ -132,7 +127,6 @@
     "indent_size": 16,
   },
   "prettier": {
-    "allowed": true,
     "tab_size": 2,
     "trailingComma": "all",
   },
@@ -140,39 +134,46 @@
   "soft_wrap": "editor_width",
   "icon_theme": "Material Icon Theme",
   "lsp": {
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": {
+          "command": "clippy",
+        },
+      },
+    },
     "vtsls": {
       "settings": {
         "typescript": {
           "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
+            "enabled": "always",
+          },
         },
         "javascript": {
           "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        }
+            "enabled": "always",
+          },
+        },
       },
-      "enable_lsp_tasks": true
+      "enable_lsp_tasks": true,
     },
     "cspell": {
       "initialization_options": {
         "defaultSettings": {
           "import": [
-            "/home/loops/.bun/install/global/node_modules/@cspell/dict-fr-fr/cspell-ext.json"
+            "/home/loops/.bun/install/global/node_modules/@cspell/dict-fr-fr/cspell-ext.json",
           ],
-          "dictionaries": ["fr-fr", "en-gb"]
-        }
-      }
-    }
+          "dictionaries": ["fr-fr", "en-gb"],
+        },
+      },
+    },
   },
   "vim_mode": true,
   "ui_font_size": 15,
   "buffer_font_size": 15,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Catppuccin Latte",
-    "dark": "One Dark",
+    "dark": "Nightfox - opaque",
   },
   "indent_guides": {
     "enabled": true,
@@ -194,10 +195,6 @@
   },
   "collaboration_panel": {
     "dock": "right",
-    "button": false,
-  },
-  "notification_panel": {
-    "dock": "left",
     "button": false,
   },
   "max_tabs": 6,
@@ -237,6 +234,14 @@
         "source.removeUnusedImports": true,
       },
       "formatter": "prettier",
+    },
+    "Rust": {
+      "auto_indent": "syntax_aware",
+      "formatter": "language_server",
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": false,
+      },
     },
   },
   "file_scan_exclusions": [

@@ -9,9 +9,9 @@ function __update_local
     set -l os_id (string replace -r '^ID="?([^"]+)"?.*$' '$1' (grep '^ID=' /etc/os-release 2>/dev/null))
 
     switch "$os_id"
-        case arch cachyos manjaro
+        case arch cachyos
             echo "📦 Updating Arch packages..."
-            command paru -Syu --noconfirm --sudoflags "-n" || return 1
+            command paru -Syu --noconfirm --sudoflags -n || return 1
 
             if type -q paccache
                 echo "🧹 Cleaning package cache..."
@@ -22,6 +22,9 @@ function __update_local
                 echo "📦 Updating Flatpaks..."
                 command flatpak update --user -y || echo "⚠️  User Flatpak update failed"
             end
+
+            echo "📦 Updating Pi configuration..."
+            command git -C "$HOME/.pi/agent" pull --ff-only || return 1
 
         case debian ubuntu
             echo "📦 Updating Debian packages..."
@@ -244,8 +247,7 @@ function __update_list
     set -l inventory (__update_inventory_path)
     __update_ensure_inventory
 
-
-    command jq -r '.hosts[] | "\(.name)\t\(if .local then "local" else (.ssh // "-") end)\t\(if .ignore then "ignored" else "enabled" end)"' "$inventory"         | command column -t -s (printf '\t')
+    command jq -r '.hosts[] | "\(.name)\t\(if .local then "local" else (.ssh // "-") end)\t\(if .ignore then "ignored" else "enabled" end)"' "$inventory" | command column -t -s (printf '\t')
 end
 
 function __update_refresh

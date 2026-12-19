@@ -1,5 +1,15 @@
--- DMS user keybind overrides (edit via Control Center or dms; do not remove this header)
+-- Your keybinds. dms setup never overwrites this file.
+-- Loaded after binds.lua: binding a stock key here replaces it, hl.unbind("SUPER + X") frees it.
+-- Saving in the DMS keybind editor rewrites this file and keeps only hl.bind/hl.unbind lines.
 
+hl.unbind("ALT + Print")
+hl.bind("ALT + Print", hl.dsp.exec_cmd("dms ipc call screenshotPlus capture"), { description = "Screenshot+ select region & annotate" })
+hl.unbind("CTRL + Print")
+hl.bind("CTRL + Print", hl.dsp.exec_cmd("sh /home/loops/.config/hypr/bin/dms-satty.sh window"), { description = "DMS active window & Satty" })
+hl.unbind("Print")
+hl.bind("Print", hl.dsp.exec_cmd("dms screenshot window --no-file"), { description = "DMS active window to clipboard" })
+hl.unbind("SHIFT + Print")
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("sh /home/loops/.config/hypr/bin/dms-satty.sh full"), { description = "DMS full monitor & Satty" })
 hl.unbind("SUPER + Z")
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("dms ipc call hypr toggleOverview"), { description = "Overview" })
 hl.unbind("SUPER + ALT + 1")
@@ -46,46 +56,26 @@ hl.unbind("SUPER + SHIFT + left")
 hl.bind("SUPER + SHIFT + left", hl.dsp.focus({ monitor = "l" }), { description = "Left monitor" })
 hl.unbind("SUPER + SHIFT + right")
 hl.bind("SUPER + SHIFT + right", hl.dsp.focus({ monitor = "r" }), { description = "Right monitor" })
-hl.unbind("SUPER + B")
-hl.bind("SUPER + B", hl.dsp.exec_cmd("zen-browser"), { description = "Zen Browser" })
 hl.unbind("SUPER + E")
 hl.bind("SUPER + E", hl.dsp.exec_cmd("env QT_QPA_PLATFORMTHEME=qt6ct dolphin"), { description = "Dolphin" })
 hl.unbind("SUPER + O")
 hl.bind("SUPER + O", hl.dsp.exec_cmd("obsidian"), { description = "Obsidian" })
-hl.unbind("SUPER + RETURN")
-hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("ghostty"), { description = "Ghostty" })
+hl.unbind("SUPER + R")
+hl.bind("SUPER + R", hl.dsp.exec_cmd("/home/loops/.local/bin/read-aloud"), { description = "Read aloud / pause / resume" })
+hl.unbind("SUPER + SHIFT + R")
+hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("/home/loops/.local/bin/read-aloud stop"), { description = "Stop reading aloud" })
+hl.unbind("SUPER + T")
+hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"), { description = "Kitty" })
 hl.unbind("ALT + TAB")
 hl.bind("ALT + TAB", hl.dsp.window.cycle_next(), { description = "Next window" })
 hl.unbind("ALT + space")
+hl.unbind("SUPER + ALT + R")
+hl.bind("SUPER + ALT + R", hl.dsp.layout("togglesplit"), { description = "Toggle split" })
+hl.unbind("SUPER + B")
+hl.bind("SUPER + B", hl.dsp.exec_cmd("vivaldi-stable"), { description = "vivaldi " })
 hl.unbind("SUPER + F")
 hl.bind("SUPER + F", hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }), { description = "Fake fullscreen" })
 hl.unbind("SUPER + RETURN")
 hl.unbind("SUPER + SHIFT + F")
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }), { description = "Maximize" })
-hl.unbind("SUPER + T")
-hl.bind("SUPER + T", hl.dsp.exec_cmd("kitty"), { description = "Kitty" })
 hl.unbind("SUPER + space")
-
--- Screenshot shortcuts: DMS native captures + Satty for targeted annotation; Screenshot+ for areas.
--- Print: active window clipboard + DMS notification.
--- Ctrl+Print: active window (DMS capture) + Satty annotations.
--- Shift+Print: full monitor (DMS capture) + Satty annotations.
--- Alt+Print: Screenshot+ frozen area selection and inline annotations.
--- Screenshot+ currently has no IPC capture-window/full-screen mode.
-for _, key in ipairs({
-    "Print", "CTRL + Print", "SHIFT + Print", "ALT + Print",
-    "ALT + CTRL + Print", "ALT + SHIFT + Print", "CTRL + SHIFT + Print"
-}) do
-    hl.unbind(key)
-end
-hl.bind("Print", hl.dsp.exec_cmd("dms screenshot window --no-file"), { description = "DMS active window to clipboard" })
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("sh /home/loops/.config/hypr/bin/dms-satty.sh window"), { description = "DMS active window & Satty" })
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("sh /home/loops/.config/hypr/bin/dms-satty.sh full"), { description = "DMS full monitor & Satty" })
-hl.bind("ALT + Print", hl.dsp.exec_cmd("dms ipc call screenshotPlus capture"), { description = "Screenshot+ select region & annotate" })
-
--- Pocket TTS: Super+R toggles reading/pause/resume; Super+Shift+R stops.
--- Keep the DMS toggle-split command on Super+Alt+R.
-hl.unbind("SUPER + R")
-hl.bind("SUPER + R", hl.dsp.exec_cmd("/home/loops/.local/bin/read-aloud"), { description = "Read aloud / pause / resume" })
-hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("/home/loops/.local/bin/read-aloud stop"), { description = "Stop reading aloud" })
-hl.bind("SUPER + ALT + R", hl.dsp.layout("togglesplit"), { description = "Toggle split" })
