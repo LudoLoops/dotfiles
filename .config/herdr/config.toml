@@ -8,8 +8,13 @@ sidebar_start_collapsed = true
 [ui.toast]
 delivery = "system"
 
+[ui.sidebar.agents]
+row_gap = 0
+rows = [["state_icon", "workspace", "tab"]]
+
 [keys]
 switch_tab = "alt+1..9"
+new_tab = "alt+t"
 
 # Bureaux : ctrl+alt+1..9, et ctrl+alt+W / ctrl+alt+S pour precedent / suivant
 switch_workspace = "ctrl+alt+1..9"
