@@ -7,8 +7,11 @@ and pull requests. Locally, run the same validator from the repository root:
 bash .github/scripts/validate-config.sh
 ```
 
-The validator parses only tracked files; it does not execute configuration scripts
-or contact configured services. It checks Fish, Bash, Lua, strict JSON, TOML and YAML.
+The validator requires Git and a real Git working tree so it can enumerate and parse
+tracked files; enumeration errors fail instead of being mistaken for an empty list.
+It does not execute configuration scripts or contact configured services. It checks
+Fish, Bash, Lua, strict JSON, TOML and YAML. Python's JSON parser is configured to
+reject non-standard constants such as `NaN` and `Infinity`.
 Zed's `keymap.json` and `settings.json` are excluded because Zed intentionally accepts
 JSONC (comments and trailing commas); other `.json` files are strict JSON.
 Application-specific `.conf` and `.theme` formats have no universal strict parser.
