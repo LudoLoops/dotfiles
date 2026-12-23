@@ -1,0 +1,31 @@
+name: Validate shell scripts and configuration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container: archlinux:base
+    steps:
+      - name: Install validators
+        run: |
+          pacman -Syu --noconfirm --needed fish lua python python-yaml python-tomli
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate tracked files
+        shell: bash
+        run: bash .github/scripts/validate-config.sh
+
+      # JSONC is intentionally excluded: editor and Neovim config uses comments.
+      # .conf/.theme and other application-specific formats have no universal parser.
+      # Zsh scripts are not checked because zsh is not part of this validator image.

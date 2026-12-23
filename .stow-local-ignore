@@ -4,6 +4,7 @@ AGENTS.md
 
 # Repository tooling is not part of the home-directory configuration
 ^\.github$
+^docs$
 ^\.graphifyignore$
 ^graphify-out$
 
