@@ -9,9 +9,13 @@ bash .github/scripts/validate-config.sh
 
 The validator requires Git and a real Git working tree so it can enumerate and parse
 tracked files; enumeration errors fail instead of being mistaken for an empty list.
-It does not execute configuration scripts or contact configured services. It checks
-Fish, Bash, Lua, strict JSON, TOML and YAML. Python's JSON parser is configured to
-reject non-standard constants such as `NaN` and `Infinity`.
+It passes the exact checkout path to Git as a command-scoped `safe.directory` value,
+which supports container workspaces whose owner differs from the container user
+without globally weakening Git's ownership checks. Its coverage summary distinguishes
+tracked files enumerated, files actually parsed, and intentionally or format-skipped
+files. It does not execute configuration scripts or contact configured services. It
+checks Fish, Bash, Lua, strict JSON, TOML and YAML. Python's JSON parser is configured
+to reject non-standard constants such as `NaN` and `Infinity`.
 Zed's `keymap.json` and `settings.json` are excluded because Zed intentionally accepts
 JSONC (comments and trailing commas); other `.json` files are strict JSON.
 Application-specific `.conf` and `.theme` formats have no universal strict parser.
