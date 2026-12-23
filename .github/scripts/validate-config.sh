@@ -20,3 +20,27 @@ while IFS= read -r -d '' file; do
       ;;
   esac
 done < <(git ls-files -z)
+
+# Exercise the real Stow package in a disposable target; never deploy into the runner HOME.
+repo_root=$(git rev-parse --show-toplevel)
+test_home=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-stow.XXXXXX")
+trap 'rm -rf "$test_home"' EXIT
+
+if ! stow --dir="$repo_root" --target="$test_home" --simulate --verbose .; then
+  echo "GNU Stow dry-run failed; check package conflicts and .stow-local-ignore." >&2
+  exit 1
+fi
+
+if ! stow --dir="$repo_root" --target="$test_home" --verbose .; then
+  echo "GNU Stow deployment into disposable HOME failed; check package layout and ignore rules." >&2
+  exit 1
+fi
+
+while IFS= read -r -d '' link; do
+  if [[ ! -e "$link" ]]; then
+    echo "GNU Stow created a dangling link: ${link#"$test_home"/}" >&2
+    exit 1
+  fi
+done < <(find "$test_home" -type l -print0)
+
+echo "GNU Stow deployment passed in isolated HOME: no conflicts or dangling links."
