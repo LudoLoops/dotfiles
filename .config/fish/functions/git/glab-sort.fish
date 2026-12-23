@@ -28,12 +28,13 @@ function glab-sort --description 'Sort open GitLab issues by numeric roadmap lab
         | .[] | [.iid, .id, .step, .title] | @tsv')
     or return 1
     set -l previous
+    # GitLab boards display the reverse of the reorder API direction.
     for entry in $ordered
         set -l fields (string split -m 3 \t -- "$entry")
         set -l iid $fields[1]
         printf '#%s [%s] %s\n' $iid $fields[3] $fields[4]
         if not set -q _flag_dry_run; and test -n "$previous"
-            command glab api --hostname gitlab.com -X PUT "projects/$encoded/issues/$iid/reorder" -F move_after_id=$previous >/dev/null
+            command glab api --hostname gitlab.com -X PUT "projects/$encoded/issues/$iid/reorder" -F move_before_id=$previous >/dev/null
             or return 1
         end
         set previous $fields[2]
