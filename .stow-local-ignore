@@ -2,6 +2,11 @@ AGENTS.md
 .git
 .gitignore
 
+# Repository tooling is not part of the home-directory configuration
+^\.github$
+^\.graphifyignore$
+^graphify-out$
+
 # Herdr runtime files
 .config/herdr/herdr-client.log
 .config/herdr/herdr-server.log
