@@ -21,17 +21,18 @@ while IFS= read -r -d '' file; do
   esac
 done < <(git ls-files -z)
 
-# Exercise the real Stow package in a disposable target; never deploy into the runner HOME.
+# Exercise the real Stow package in an isolated HOME and target; never deploy into the runner HOME.
+# --no-folding keeps target directories traversable so nested dangling links are checked.
 repo_root=$(git rev-parse --show-toplevel)
 test_home=$(mktemp -d "${TMPDIR:-/tmp}/dotfiles-stow.XXXXXX")
 trap 'rm -rf "$test_home"' EXIT
 
-if ! stow --dir="$repo_root" --target="$test_home" --simulate --verbose .; then
+if ! HOME="$test_home" stow --dir="$repo_root" --target="$test_home" --no-folding --simulate --verbose .; then
   echo "GNU Stow dry-run failed; check package conflicts and .stow-local-ignore." >&2
   exit 1
 fi
 
-if ! stow --dir="$repo_root" --target="$test_home" --verbose .; then
+if ! HOME="$test_home" stow --dir="$repo_root" --target="$test_home" --no-folding --verbose .; then
   echo "GNU Stow deployment into disposable HOME failed; check package layout and ignore rules." >&2
   exit 1
 fi

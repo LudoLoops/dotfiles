@@ -13,3 +13,11 @@ Zed's `keymap.json` and `settings.json` are excluded because Zed intentionally a
 JSONC (comments and trailing commas); other `.json` files are strict JSON.
 Application-specific `.conf` and `.theme` formats have no universal strict parser.
 Zsh scripts are excluded because the workflow does not install Zsh.
+
+The validator also runs GNU Stow's dry-run and deploys the package into a temporary
+HOME/target using the repository's `.stow-local-ignore` rules. Stow runs with
+`--no-folding` so deployed directories remain traversable when checking every
+symlink, including nested links, for dangling targets. Both invocations set `HOME`
+to the temporary target, so a runner's personal `.stowrc` cannot affect the check;
+the real HOME is never used as a deployment target. Temporary files are removed on
+success or failure. GNU Stow (`stow`) is required to run the validator locally.
