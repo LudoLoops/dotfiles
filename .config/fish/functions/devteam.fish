@@ -5,7 +5,9 @@ function devteam
         set -l pane (herdr tab create --cwd "$dir" \
             | jq -r '.result.root_pane.pane_id')
 
-        herdr pane run "$pane" "pi 'Agent $agent'"
+        herdr pane run "$pane" pi
+        sleep 2
+        herdr pane run "$pane" "/agent $agent"
     end
 
     set -l pane (herdr tab create --cwd "$dir" --label glab-tui \
