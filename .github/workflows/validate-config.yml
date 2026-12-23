@@ -19,7 +19,7 @@ jobs:
     steps:
       - name: Install validators
         run: |
-          pacman -Syu --noconfirm --needed fish lua python python-yaml python-tomli
+          pacman -Syu --noconfirm --needed fish git lua python python-yaml python-tomli stow
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Validate tracked files
