@@ -54,3 +54,7 @@ fish_variables
 
 # Temporary DMS/HYPR configuration backups
 .config/hypr/dms/*.bak
+/graphify-out/*
+!/graphify-out/
+!/graphify-out/graph.json
+!/.graphifyignore
